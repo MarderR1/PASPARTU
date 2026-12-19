@@ -53,6 +53,8 @@
   let isZipping = false;
 
   const defaultStatus = 'JPG, PNG, WEBP И ДРУГИЕ ФОРМАТЫ';
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   function getExtension(name) {
     const dot = name.lastIndexOf('.');
@@ -90,6 +92,10 @@
     if (mod10 === 1 && mod100 !== 11) return 'ФОТОГРАФИЯ';
     if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'ФОТОГРАФИИ';
     return 'ФОТОГРАФИЙ';
+  }
+
+  function singleDownloadLabel() {
+    return isIOS ? 'СОХРАНИТЬ В ФОТО' : 'СКАЧАТЬ ФОТОГРАФИЮ';
   }
 
   function setFileStatus() {
@@ -211,7 +217,7 @@
       const actions = createElement('div', 'file-actions');
       if (record.status === 'done' && record.outputBlob) {
         actions.append(makeButton('small-action', 'ПРЕВЬЮ', () => openPreview(record)));
-        actions.append(makeButton('small-action', 'СКАЧАТЬ', () => downloadRecord(record)));
+        actions.append(makeButton('small-action', isIOS ? 'В ФОТО' : 'СКАЧАТЬ', () => downloadRecord(record)));
       }
       if (!isBusy) {
         actions.append(makeButton('remove-action', '×', () => removeRecord(record.id), `Удалить ${record.file.name}`));
@@ -227,7 +233,7 @@
     elements.processButton.textContent = hasDone && hasWaiting ? 'ОБРАБОТАТЬ ОСТАЛЬНЫЕ' : 'СОЗДАТЬ ПАСПАРТУ';
     const ready = files.filter(record => record.status === 'done' && record.outputBlob);
     elements.downloadResultsButton.disabled = isBusy || !hasDone;
-    elements.downloadResultsButton.textContent = ready.length === 1 ? 'СКАЧАТЬ ФОТОГРАФИЮ' : 'СКАЧАТЬ ВСЁ ZIP';
+    elements.downloadResultsButton.textContent = ready.length === 1 ? singleDownloadLabel() : 'СКАЧАТЬ ВСЁ ZIP';
     elements.addMoreButton.disabled = isBusy;
     elements.chooseButton.disabled = isBusy;
   }
@@ -409,9 +415,35 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
 
-  function downloadRecord(record) {
+  async function downloadRecord(record) {
     if (!record.outputBlob || !record.outputName) return;
+
+    if (isIOS) {
+      const shared = await shareRecordOnIOS(record);
+      if (shared) return;
+    }
+
     triggerDownload(record.outputBlob, record.outputName);
+  }
+
+  async function shareRecordOnIOS(record) {
+    const file = new File([record.outputBlob], record.outputName, { type: record.outputBlob.type });
+    const shareData = {
+      files: [file],
+      title: 'PASPARTU'
+    };
+
+    if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
+      try {
+        await navigator.share(shareData);
+        return true;
+      } catch (error) {
+        if (error && error.name === 'AbortError') return true;
+      }
+    }
+
+    window.open(record.outputUrl, '_blank', 'noopener');
+    return true;
   }
 
   function openPreview(record) {
