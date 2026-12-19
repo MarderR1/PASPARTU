@@ -426,7 +426,6 @@ input:disabled {
 }
 
 .workspace-heading,
-.quality-heading,
 .progress-heading,
 .workspace-actions {
   display: flex;
@@ -436,8 +435,6 @@ input:disabled {
 }
 
 .eyebrow,
-.setting-label,
-.setting-description,
 .file-list-heading,
 .status-label,
 .small-action,
@@ -492,71 +489,6 @@ input:disabled {
 
 .text-button:hover,
 .small-action:hover { opacity: .58; }
-
-.settings-panel {
-  display: grid;
-  grid-template-columns: minmax(150px, .85fr) minmax(180px, 1fr) minmax(230px, 1.25fr);
-  align-items: end;
-  gap: 28px;
-  margin-top: 30px;
-  padding: 24px 0;
-  border-top: 1px solid #e5e5e5;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.setting-group { min-width: 0; }
-.setting-label {
-  display: block;
-  color: #666;
-  font-size: 9px;
-  line-height: 1.5;
-}
-
-.format-value {
-  display: block;
-  margin-top: 10px;
-  color: var(--ink);
-  font-size: 11px;
-  letter-spacing: .04em;
-}
-
-.select-control {
-  width: 100%;
-  max-width: 210px;
-  min-height: 43px;
-  margin-top: 10px;
-  padding: 0 34px 0 12px;
-  border: 1px solid #bdbdbd;
-  border-radius: 0;
-  background: #fff;
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 12px;
-}
-
-.quality-heading output {
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.range-control {
-  display: block;
-  width: 100%;
-  margin: 15px 0 5px;
-  accent-color: var(--ink);
-  cursor: pointer;
-}
-
-.setting-description {
-  align-self: center;
-  color: #777;
-  font-size: 9px;
-  line-height: 1.8;
-  letter-spacing: .14em;
-  text-align: right;
-}
 
 .file-list-heading {
   display: grid;
@@ -737,13 +669,6 @@ input:disabled {
 }
 
 @media (max-width: 900px) {
-  .settings-panel {
-    grid-template-columns: minmax(130px, .8fr) minmax(150px, 1fr);
-  }
-  .setting-description {
-    grid-column: 1 / -1;
-    text-align: left;
-  }
   .file-row {
     grid-template-columns: 54px minmax(100px, 1fr) minmax(100px, 140px) auto;
     gap: 12px;
@@ -760,19 +685,6 @@ input:disabled {
   .eyebrow { font-size: 8px; }
   .section-title { font-size: 44px; }
   .text-button { padding: 8px 0; font-size: 8px; letter-spacing: .12em; }
-  .settings-panel {
-    grid-template-columns: 1fr 1fr;
-    gap: 17px 14px;
-    margin-top: 22px;
-    padding: 19px 0;
-  }
-  .setting-label { font-size: 8px; letter-spacing: .12em; }
-  .select-control { min-height: 42px; margin-top: 8px; font-size: 11px; }
-  .setting-description {
-    grid-column: 1 / -1;
-    font-size: 8px;
-    letter-spacing: .1em;
-  }
   .file-list-heading { grid-template-columns: 1fr auto; margin-top: 22px; font-size: 7px; }
   .file-row {
     grid-template-columns: 48px minmax(0, 1fr) auto;
