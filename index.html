@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PASPARTU — минималистичный инструмент для оформления фотографий.">
+  <title>PASPARTU — оформление фотографий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="masthead" aria-label="PASPARTU">
+      <a class="wordmark" href="./" aria-label="PASPARTU — главная">PASPARTU</a>
+    </header>
+
+    <section class="intro" aria-label="Описание инструмента">
+      <p class="intro-copy">ИНСТРУМЕНТ<br>ДЛЯ ОФОРМЛЕНИЯ<br>ФОТОГРАФИЙ</p>
+    </section>
+
+    <section class="upload-section" aria-label="Добавление фотографий">
+      <input class="file-input" id="file-input" type="file" accept="image/*,.heic,.heif" multiple>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Добавить фотографии">
+        <span class="plus-mark" aria-hidden="true"></span>
+        <p class="dropzone-title">ПЕРЕТАЩИТЕ ФОТОГРАФИИ СЮДА</p>
+        <p class="dropzone-separator">ИЛИ</p>
+        <button class="choose-button" id="choose-button" type="button">ВЫБРАТЬ ФАЙЛЫ</button>
+        <p class="file-status" id="file-status" aria-live="polite">JPG, PNG, WEBP И ДРУГИЕ ФОРМАТЫ</p>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" hidden aria-label="Работа с фотографиями">
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow">ВАША ПОДБОРКА</p>
+          <h1 class="section-title">Фотографии <span id="file-count">0</span></h1>
+        </div>
+        <button class="text-button" id="add-more-button" type="button">+ ДОБАВИТЬ ЕЩЁ</button>
+      </div>
+
+      <div class="settings-panel">
+        <div class="setting-group">
+          <span class="setting-label">ФОРМАТ ЭКСПОРТА</span>
+          <span class="format-value">КАК У ИСХОДНОЙ ФОТОГРАФИИ</span>
+        </div>
+        <div class="setting-description">Квадратный холст · отступ 1000 px · рамка 6 px<br>JPEG, PNG и WebP сохраняют исходный формат</div>
+      </div>
+
+      <div class="file-list-heading">
+        <span>ФАЙЛ</span>
+        <span>СТАТУС</span>
+      </div>
+      <div class="file-list" id="file-list" aria-live="polite"></div>
+
+      <div class="processing-panel" id="processing-panel" hidden>
+        <div class="progress-heading">
+          <span id="progress-label">ОБРАБОТКА</span>
+          <span id="progress-count">0 / 0</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="progress-bar" aria-label="Прогресс обработки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progress-fill"></span>
+        </div>
+        <p class="progress-detail" id="progress-detail" aria-live="polite">Фотографии обрабатываются по одной, прямо в браузере.</p>
+      </div>
+
+      <div class="workspace-actions">
+        <button class="primary-button" id="process-button" type="button">СОЗДАТЬ ПАСПАРТУ</button>
+        <button class="secondary-button" id="download-results-button" type="button" disabled>СКАЧАТЬ ФОТОГРАФИЮ</button>
+      </div>
+      <p class="privacy-note"><span class="privacy-mark" aria-hidden="true"></span> ФОТОГРАФИИ НЕ ЗАГРУЖАЮТСЯ НА СЕРВЕР. ВСЯ ОБРАБОТКА ПРОИСХОДИТ НА ВАШЕМ УСТРОЙСТВЕ.</p>
+    </section>
+
+    <dialog class="preview-dialog" id="preview-dialog" aria-label="Предпросмотр готовой фотографии">
+      <div class="preview-dialog-header">
+        <div>
+          <p class="eyebrow">ГОТОВЫЙ РЕЗУЛЬТАТ</p>
+          <p class="preview-dialog-name" id="preview-name">Фотография</p>
+        </div>
+        <button class="preview-close" id="preview-close" type="button" aria-label="Закрыть предпросмотр">×</button>
+      </div>
+      <div class="preview-stage"><img id="preview-image" alt="Предпросмотр фотографии с паспарту"></div>
+    </dialog>
+
+    <section class="specifications" aria-label="Параметры оформления">
+      <div class="specification">
+        <span class="spec-icon square-icon" aria-hidden="true"></span>
+        <span class="spec-copy">КВАДРАТНЫЙ<br class="desktop-break"> ХОЛСТ</span>
+      </div>
+      <div class="specification">
+        <svg class="spec-icon expand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M12 4H4v8M20 4h8v8M4 20v8h8M28 20v8h-8M4 4l9 9M28 4l-9 9M4 28l9-9M28 28l-9-9" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+        </svg>
+        <span class="spec-copy">ОТСТУП<br class="desktop-break"> 1000 PX</span>
+      </div>
+      <div class="specification">
+        <span class="spec-icon frame-icon" aria-hidden="true"><span></span></span>
+        <span class="spec-copy">РАМКА<br class="desktop-break"> 6 PX</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>PASPARTU</span>
+      <span>ИНСТРУМЕНТ ДЛЯ ОФОРМЛЕНИЯ ФОТОГРАФИЙ</span>
+      <span>© 2026</span>
+    </footer>
+  </main>
+
+  <script src="libs/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
