@@ -123,6 +123,7 @@
 
   function addFiles(fileList) {
     if (isProcessing || isZipping) return;
+    const wasEmpty = files.length === 0;
     const incoming = Array.from(fileList || []);
     const accepted = incoming.filter(isSupportedFile);
     const rejected = incoming.length - accepted.length;
@@ -138,6 +139,18 @@
     }
 
     elements.input.value = '';
+
+    if (wasEmpty && accepted.length) revealWorkspace();
+  }
+
+  function revealWorkspace() {
+    window.requestAnimationFrame(() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      elements.workspace.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    });
   }
 
   function createElement(tag, className, text) {
